@@ -47,23 +47,23 @@
 
 <img width="484" alt="Screenshot_5" src="https://user-images.githubusercontent.com/68786130/104394962-3f38f300-557a-11eb-8a5c-a592aa777a66.png">
  
--> Expires cho biết Cache có thời hạn lưu trữ là bao lâu. Sau thời điểm này nếu Client vẫn muốn sử dụng file thì phải lên Server để download lại cũng như cập nhật thông tin Expires mới, còn nếu chưa hết hạn thì chỉ việc lấy thông tin từ cache để sử dụng mà không cần hỏi lại Server
+-> **Expires** cho biết Cache có thời hạn lưu trữ là bao lâu. Sau thời điểm này nếu Client vẫn muốn sử dụng file thì phải lên Server để download lại cũng như cập nhật thông tin Expires mới, còn nếu chưa hết hạn thì chỉ việc lấy thông tin từ cache để sử dụng mà không cần hỏi lại Server
 
-Last-Modified: Server có thể bao gồm Last-Modified header cho biết ngày và thời gian mà một số content được sửa đổi lần cuối
+**Last-Modified**: Server có thể bao gồm Last-Modified header cho biết ngày và thời gian mà một số content được sửa đổi lần cuối
 
-Cache-Control xác định thời gian và nội dung được lưu trong cache như thế nào
+**Cache-Control** xác định thời gian và nội dung được lưu trong cache như thế nào
 
-private: content sẽ không được lưu trong bất kỳ proxies nào và nó sẽ chỉ được cached ở client
+**private:** content sẽ không được lưu trong bất kỳ proxies nào và nó sẽ chỉ được cached ở client
 
-public: ngoài việc lưu cache ở client, còn có thể được cache bởi proxies, phục vụ cho các user khác
+**public:** ngoài việc lưu cache ở client, còn có thể được cache bởi proxies, phục vụ cho các user khác
 
-max-age: seconds xác định số giây cho mỗi content sẽ được cache
+**max-age:** seconds xác định số giây cho mỗi content sẽ được cache
 
-no-store: xác định content sẽ không được lưu vào cache.
+**no-store:** xác định content sẽ không được lưu vào cache.
 
-no-cache: cache có thể được duy trì nhưng content được lưu trong cache sẽ được validate lại từ server
+**no-cache:** cache có thể được duy trì nhưng content được lưu trong cache sẽ được validate lại từ server
 
-must-revalidate: thỉnh thoảng xảy ra khi gặp vấn đề về network và content không thể lấy về từ server, browser có thể phục vụ content cũ mà không cần validation.
+**must-revalidate:** thỉnh thoảng xảy ra khi gặp vấn đề về network và content không thể lấy về từ server, browser có thể phục vụ content cũ mà không cần validation.
 
 ### **d. HTTP Cookies**
 
