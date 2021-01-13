@@ -156,3 +156,73 @@ _*Nếu dùng HTTP có thể bị sniffing và attacker có thể lấy toàn b�
 - Tăng uy tín với người dùng
 
 - Các browser hiện này đều có những cảnh báo đến người dùng về những trang web không được bảo mật – không có ổ khóa xanh 
+
+**Sử dụng HTTPS**
+
+- Để áp dụng HTTPS cho cấu hình web server, có thể dễ dàng tạo ra 1 SSL Certificate dành riêng cho website đó (Self-singed SSL Certificate)
+
+- Self-singed SSL Certificate vẫn đảm bảo tính bí mật Confidentiality và tính toàn vẹn Intergirty nhưng không đảm bảo tính xác thực Authenticity, vì không có bên thứ 3 đáng tin cậy đứng ra xác thực  Cần bên thứ 3 là các Certificate Authority cung cấp các chứng chỉ Secure Sockets Layer SSL  cho trang web để chúng xác thực nội dung được gửi tới từ web server 
+
+- SSL Certificate thường bao gồm:
+
++ Thông tin chủ sở hữu của certificate (tổ chức, tên cá nhân, tên miền)
+
++ Public Key của website
+
++ Thời gian hiệu lực ,…
+
+**Cơ bản về mã hóa đối xứng và mã hóa bất đối xứng**
+
+- Mã hóa đối xứng: đã xuất hiện từ lâu, ít phức tạp và thực thi nhanh hơn mã hóa bất đối xưng. 
+
+Sử dụng 1 Priavate Key để mã hóa và giải mã khi truyền tin giữa A và B, tức A mã hóa message bằng Key này, B cũng sẽ dùng chính Key này để giải mã message -> Key phải được giữ bí mật tuyệt đối
+
+- Mã hóa bất đối xứng: an toàn hơn mã hóa đối xứng, tốn nhiều thời gian thực hiện
+
+Sử dụng 2 Key riêng biệt cho quá trình mã hóa và giải mã là Public Key và Private Key
+
+Khi message được mã hóa bằng Public Key thì chỉ có thể được giải mã bằng Private Key
+
+Và message được mã hóa bằng Private Key, có thể được giải mã bằng Public Key
+
+**Cơ chế hoạt động của HTTPS**
+
+B1: Client truy cập vào trang web HTTPS
+
+B2: Server gửi về cho client Certificate của Server
+
+B3: Client xác thực Certificate bằng cách chạy thuật toán kiểm tra chữ ký số (*)
+
+B4: Sau khi kiểm chứng Client sẽ tự sinh 1 Key (session key) và sử dụng Public Key (lấy trong Certificate mà Server gửi) để mã hóa Session Key, và gửi Session Key này về cho Server
+
+B5: Server dùng Private Key (ứng với Public Key trong Certificate đã gửi) để giải mã ra Session Key
+
+B6: Server và Client sẽ sử dụng Session Key này để mã hóa và giải mã các thông điệp trong suốt phiên truyền thông -> Sử dụng thuật toán mã hóa đối xứng (Nếu dùng kiểu mã hóa bất đối xứng trong việc truyền dữ liệu thì sẽ rất tốn phí và mất thời gian)
+
+(*) Bất cứ ai cũng có thể làm giả Certificate và Public Key. Để ngăn chặn cách tấn công Man in the Middle này, cách giải quyết là cần có CA Certificate Authority
+
+CA bán dịch vụ chứng thực và có nhiệm vụ ký chứng minh rằng certificate của Server là thật
+
+Certificate chứng thực cho Server sẽ được CA ký bằng Private Key của CA. Và chỉ có CA có Private Key đó nên chữ ký là an toàn. Nhưng chính CA cũng có thể bị giả mạo và vẫn cần ký chứng thực certificate do CA ký là thật
+
+Cứ như thế tạo thành một dãy các CA và Public Key với Certificate sau khi được ký. Vì vậy sẽ cần đến Root Certificate – nơi có thể tin tưởng certificate mà được chứng thực bởi certificate này
+
+Mỗi OS và Browser đều có 1 danh sách các Certificate mà OS và Browser đó tin tưởng
+
+**Xem Cetificate Chain**
+
+<img width="240" alt="Screenshot_12" src="https://user-images.githubusercontent.com/68786130/104430125-df157180-55b8-11eb-987c-8e9b709ae435.png">
+
+<img width="235" alt="Screenshot_13" src="https://user-images.githubusercontent.com/68786130/104430193-f5233200-55b8-11eb-8a17-c1617b2d7d84.png">
+
+# **3. SSL/TLS**
+- Giao thức SSL (Secure Socket Layer) và TLS (Transport Layer Security) là những giao thức bảo mật tại tầng Transport được dùng chủ yếu trong thực tế
+- SSL gồm 2 thành phần:
++ Record Protocol đặt trên đỉnh của các giao thức tầng Transport, xác định các định dạng dùng để truyền dữ liệu
++ Thành phần thứ 2 đặt giữa các giao thức tầng Application và Record Protocol, gồm các giao thức: Hanshake Protocol- trao đổi 1 số thông tin giữa Client và Server trong lần đầu tiên thiết lập kết nối SSL, Change-cipher-spec Protocol, Alert Protocol
+- Cho phép truyền đạt thông tin một cách bảo mật và an toàn qua mạng
+- SSL giúp mã hóa – đảm bảo các thông tin không bị nghe lén dưới dạng Plaintext khi truyền. Đảm bảo thông tin không bị sai lệch – Toàn vẹn dữ liệu. 
+
+<img width="484" alt="Screenshot_14" src="https://user-images.githubusercontent.com/68786130/104430340-23087680-55b9-11eb-8830-427af7b4d7c9.png">
+
+
